@@ -44,8 +44,8 @@ android {
         applicationId = "com.qiuminal.juicedict"
         minSdk = 24
         targetSdk = 35
-        versionCode = 9
-        versionName = "0.1.6"
+        versionCode = 10
+        versionName = "0.1.7"
     }
 
     signingConfigs {
@@ -111,6 +111,7 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.androidx.documentfile)
@@ -119,6 +120,8 @@ dependencies {
     implementation(libs.nanohttpd)
 
     testImplementation(libs.junit)
+    // JVM 上验证翻译协议；Android 运行时使用系统内置的 org.json。
+    testImplementation(libs.json)
 }
 
 // 百万级词条索引的全量测试（BigEcdictTest）需要较大堆

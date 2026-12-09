@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- 仅“检查更新”时访问 GitHub Releases，查词全程离线；Wi-Fi 传词典仅监听局域网 -->
+    <!-- 在线翻译与检查更新使用网络，查词全程离线；Wi-Fi 传词典仅监听局域网 -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- Wi-Fi 传词典：前台服务保活与通知 -->
@@ -68,6 +68,12 @@
             android:name=".ui.WiFiTransferActivity"
             android:exported="false"
             android:parentActivityName=".ui.DictionaryManagerActivity" />
+
+        <activity
+            android:name=".ui.TranslationActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".ui.AboutActivity"

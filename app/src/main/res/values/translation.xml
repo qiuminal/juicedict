@@ -1,0 +1,20 @@
+<resources>
+    <string name="translation_title">翻译</string>
+    <string name="translation_target">目标语言</string>
+    <string name="translation_input">输入要翻译的内容</string>
+    <string name="translation_source_hint">自动识别原文语言</string>
+    <string name="translation_action">翻译</string>
+    <string name="translation_clear">清空</string>
+    <string name="translation_loading">正在翻译…</string>
+    <string name="translation_cancel">取消翻译</string>
+    <string name="translation_result">译文</string>
+    <string name="translation_result_hint">译文会显示在这里</string>
+    <string name="translation_service">由哔哩哔哩提供在线翻译</string>
+    <string name="translation_error_network">无法连接翻译服务，请检查网络后重试</string>
+    <string name="translation_error_timeout">翻译超时，请稍后重试</string>
+    <string name="translation_error_http">翻译服务暂时不可用（%1$d），请稍后重试</string>
+    <string name="translation_error_empty">未获取到译文，请重试</string>
+    <string name="translation_error_response">翻译服务返回异常，请稍后重试</string>
+    <string name="translation_error_length">内容较长，请分段翻译</string>
+    <string name="translation_retry">重新翻译</string>
+</resources>

@@ -1,6 +1,6 @@
 # 就词典 (JuiceDict)
 
-一个纯离线、无广告的 Android 词典 App，Kotlin 编写，支持导入 StarDict（星际译王）格式词典
+一个离线查词、无广告的 Android 词典 App，另提供在线翻译。Kotlin 编写，支持导入 StarDict（星际译王）格式词典
 （`.ifo` / `.idx` / `.dict`，以及 `.idx.gz` / `.dict.dz` 压缩变体）与 MDict 格式词典
 （`.mdx` / `.mdd`，含多卷 `.1.mdd` / `.2.mdd` 资源）。
 
@@ -68,10 +68,13 @@ v0.1.0 起索引为**紧凑内存布局**（全部词头连续存放于单个字
 - **Wi-Fi 传词典**：词典管理页右上角 Wi-Fi 图标进入「从电脑中导入」，手机上启动内嵌 HTTP
   服务（前台服务保活），电脑浏览器打开显示的网址即可拖拽上传：支持松散多文件 / 整个文件夹 /
   多部词典一次拖入；每个文件实时进度，凑齐 `.ifo + .idx + .dict`（或 `.mdx`）自动导入并可立即查词
-- 首页左上角☰ 侧边菜单：首页 / 关于；关于页自动检查更新，发现新版本可一键下载安装
+- 首页左上角☰ 侧边菜单：首页 / 翻译 / 关于；关于页自动检查更新，发现新版本可一键下载安装
+- 在线翻译：自动识别原文语言，支持 31 种目标语言，记住上次选择；手动点击翻译，支持取消、
+  清空、译文选择 / 全部复制 / 分享。使用哔哩哔哩 Index-Translate-35B-A3B 接口，无需配置密钥；
+  仅点击翻译时向 `index-translate.bilibili.com` 发送当前原文，最多 8192 字符
 - Material 3（Material Components 1.12）+ 动态取色（Android 12+），edge-to-edge，明暗主题自适应
-- 查词全程离线，导入使用 SAF 文件选择器无需存储权限；INTERNET 权限仅用于「检查更新」访问
-  GitHub Releases 与 Wi-Fi 传词典（仅监听局域网，会话由用户显式开启/停止）
+- 查词全程离线，导入使用 SAF 文件选择器无需存储权限；INTERNET 权限用于在线翻译、
+  「检查更新」访问 GitHub Releases 与 Wi-Fi 传词典（仅监听局域网，会话由用户显式开启/停止）
 
 ## 工程结构
 
@@ -108,7 +111,8 @@ app/src/main/java/com/qiuminal/juicedict/
   wifi/     Wi-Fi 传词典：WifiImportEngine（纯 JVM 分组/校验/自动导入）、
             TransferServer（NanoHTTPD 路由与流式上传）、WifiTransferController（保活与状态）、
             WifiTransferService（前台服务）
-  ui/       Material3 界面：MainActivity（侧边菜单 + 搜索 + 原地详情）、词典管理、
+  translation/  翻译语言列表与可取消的 Chat Completions HTTP 请求
+  ui/       Material3 界面：MainActivity（侧边菜单 + 搜索 + 原地详情）、翻译页、词典管理、
             Wi-Fi 传输页（从电脑中导入）、关于页
   App.kt    应用入口：启动时后台复制内置词库并 prewarm 建索引
 AppUpdater.kt  GitHub Releases 更新检查 / 下载安装（参考虎助手）

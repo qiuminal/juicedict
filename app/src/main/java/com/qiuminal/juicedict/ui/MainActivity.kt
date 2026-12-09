@@ -102,7 +102,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        // 三横杠：打开左侧侧边菜单（首页 / 关于）
+        // 三横杠：打开左侧侧边菜单（首页 / 翻译 / 关于）
         binding.toolbar.setNavigationOnClickListener {
             binding.drawerLayout.openDrawer(GravityCompat.START)
         }
@@ -110,6 +110,12 @@ class MainActivity : AppCompatActivity() {
             when (item.itemId) {
                 R.id.nav_home -> {
                     binding.drawerLayout.closeDrawer(GravityCompat.START)
+                    true
+                }
+                R.id.nav_translate -> {
+                    binding.drawerLayout.closeDrawer(GravityCompat.START)
+                    hideKeyboard()
+                    startActivity(Intent(this, TranslationActivity::class.java))
                     true
                 }
                 R.id.nav_about -> {
